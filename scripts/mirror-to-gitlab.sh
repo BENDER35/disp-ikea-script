@@ -12,6 +12,9 @@ git remote remove "${REMOTE_NAME}" 2>/dev/null || true
 git remote add "${REMOTE_NAME}" "${REMOTE_URL}"
 
 # Funciona también con detached HEAD: se usan las refs remote-tracking de origin.
+if [[ "$(git rev-parse --is-shallow-repository)" == "true" ]]; then
+  git fetch --unshallow --tags origin >/dev/null 2>&1 || true
+fi
 git fetch --force --prune --tags origin >/dev/null
 
 declare -a refspecs=()
