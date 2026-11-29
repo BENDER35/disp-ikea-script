@@ -103,7 +103,7 @@ Las pruebas usan un doble de `ikea-availability`, por lo que no necesitan red. T
 
 - GitHub -> GitLab: `.github/workflows/mirror-to-gitlab.yml` usa el secreto `GITLAB_TOKEN`.
 - GitLab -> GitHub: `.gitlab-ci.yml` usa la variable enmascarada `GH_TOKEN` y `scripts/mirror-to-github.sh`.
-- Ambos usan `git push --mirror` (ramas y etiquetas). Los mensajes que contienen `[mirror-skip]` evitan reenvíos.
+- Ambos empujan únicamente `refs/heads/*` y `refs/tags/*` con `--force --prune` (evitando refs remotos ocultos). Los mensajes que contienen `[mirror-skip]` evitan reenvíos.
 
 Para recrear los secretos:
 

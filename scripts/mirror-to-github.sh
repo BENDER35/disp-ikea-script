@@ -10,6 +10,9 @@ REMOTE_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPO}"
 git remote remove github-mirror 2>/dev/null || true
 git remote add github-mirror "${REMOTE_URL}"
 git fetch --all --tags --prune >/dev/null 2>&1 || true
-git push --mirror github-mirror
+# Solo ramas y etiquetas: --mirror también empujaría refs/remotes/*, que GitHub rechaza.
+git push --force --prune github-mirror \
+  'refs/heads/*:refs/heads/*' \
+  'refs/tags/*:refs/tags/*'
 
 printf '[ok] espejo GitLab -> GitHub actualizado\n'
