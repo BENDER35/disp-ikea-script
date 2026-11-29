@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Uso local o desde GitHub Actions: empuja ramas y etiquetas a GitLab.
+# ESPEJO ESTANDAR
+# GitHub Actions -> GitLab: empuja ramas y etiquetas a GitLab.
 set -euo pipefail
 
-: "${GITLAB_TOKEN:?Define GITLAB_TOKEN con un token de proyecto de GitLab con permiso write_repository}"
+: "${GITLAB_TOKEN:?Define GITLAB_TOKEN (secreto en GitHub)}"
 
 GITLAB_REPO="${GITLAB_REPO:-BENDER_5000/disp-ikea-script.git}"
 REMOTE_URL="${MIRROR_URL:-https://oauth2:${GITLAB_TOKEN}@gitlab.com/${GITLAB_REPO}}"
@@ -11,7 +12,6 @@ REMOTE_NAME="gitlab-mirror"
 git remote remove "${REMOTE_NAME}" 2>/dev/null || true
 git remote add "${REMOTE_NAME}" "${REMOTE_URL}"
 
-# Funciona también con detached HEAD: se usan las refs remote-tracking de origin.
 if [[ "$(git rev-parse --is-shallow-repository)" == "true" ]]; then
   git fetch --unshallow --tags origin >/dev/null 2>&1 || true
 fi
@@ -26,9 +26,5 @@ done < <(git for-each-ref --format='%(refname)' refs/remotes/origin/)
 
 (( ${#refspecs[@]} > 0 )) || { printf '[error] no se encontraron ramas en origin\n' >&2; exit 1; }
 
-# --mirror también empujaría refs/remotes/*, que GitLab rechaza.
-git push --force --prune "${REMOTE_NAME}" \
-  "${refspecs[@]}" \
-  'refs/tags/*:refs/tags/*'
-
+git push --force --prune "${REMOTE_NAME}" "${refspecs[@]}" 'refs/tags/*:refs/tags/*'
 printf '[ok] espejo GitHub -> GitLab actualizado\n'

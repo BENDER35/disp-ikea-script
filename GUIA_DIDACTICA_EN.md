@@ -1,0 +1,66 @@
+# Didactic guide: disp-ikea-script
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Goal
+
+Learn how to use `ikea_csv.sh` step by step, understand each option and verify the result.
+
+## Before you start
+
+Consultor interactivo de disponibilidad de productos IKEA que guarda los resultados en CSV. Utiliza el comando oficial de la comunidad ikea-availability, lo instala automáticamente si falta y permite buscar por país o por provincia/ciudad/tienda.
+
+## Step 1. Prepare the environment
+
+```bash
+git clone https://github.com/BENDER35/disp-ikea-scrip.git
+cd disp-ikea-scrip
+chmod +x ikea_csv.sh
+```
+
+## Step 2. Test safely
+
+Run the help or dry-run mode first (if available) and read the output:
+
+```bash
+./ikea_csv.sh --help
+```
+
+## Step 3. Run a real case
+
+```bash
+git clone https://github.com/BENDER35/disp-ikea-script.git
+cd disp-ikea-script
+chmod +x ikea_csv.sh
+./ikea_csv.sh
+Al terminar se crean dos ficheros en `resultados/`:
+- `ikea_<modo>_<termino>_<fecha>.csv` → resultados listos para Excel/LibreOffice.
+```
+
+## Step 4. Verify
+
+- Check the generated files and terminal output.
+- Run `git status` to confirm no unexpected changes.
+- If something fails, rerun with `--help` and review the requirements.
+
+## Exercises
+
+1. Run the script with each main option and note the differences.
+2. Change one parameter and explain how the result changes.
+3. Restore the initial state with `git checkout -- .`.
+
+## Troubleshooting
+
+| Symptom | Action |
+|---|---|
+| `Permission denied` | `chmod +x ikea_csv.sh` |
+| Missing Python module | `python3 -m pip install <module>` |
+| Mirror not syncing | Check `GITLAB_TOKEN` / `GH_TOKEN` secrets |
+
+## Glossary
+
+- **script**: file with instructions to automate a task.
+- **mirror**: identical copy of the repository on another platform.
+- **dry-run**: simulation that changes nothing.
+
+For more context: Consultor interactivo de disponibilidad de productos IKEA que guarda los resultados en CSV. Utiliza el comando oficial de la comunidad ikea-availability, lo instala automáticamente si falta y permite buscar por país o por provincia/ciudad/tienda..

@@ -1,0 +1,58 @@
+# disp-ikea-script
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentación en castellán, inglés y bable/asturianu.
+
+## Descripción
+
+Consultor interactivo de disponibilidad de productos IKEA que guarda los resultados en CSV. Utiliza l’ comando oficial de la comunidad ikea-availability, lo instala automáticamente si falta y permite buscar por país o por provincia/ciudad/tienda.
+
+## Ficheros principales
+
+- `ikea_csv.sh`
+- `scripts/mirror-to-github.sh`
+- `scripts/mirror-to-gitlab.sh`
+- `tests/test_ikea_csv.sh`
+- `tests/test_mirror.sh`
+
+
+## Requisitos
+
+- Git y un terminal con Bash (Linux, macOS o WSL).
+- Python 3 o PowerShell, según el script.
+- Permisos d’execución: `chmod +x *.sh`.
+
+## Instalación
+
+```bash
+git clone https://github.com/BENDER35/disp-ikea-scrip.git
+cd disp-ikea-scrip
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usu
+
+```bash
+git clone https://github.com/BENDER35/disp-ikea-script.git
+cd disp-ikea-script
+chmod +x ikea_csv.sh
+./ikea_csv.sh
+Al terminar se crean dos ficheros en `resultados/`:
+- `ikea_<modo>_<termino>_<fecha>.csv` → resultados listos para Excel/LibreOffice.
+```
+
+Usa siempres `--help` pa ver les opciones reales.
+
+## Espeyu automáticu
+
+Sincronización bidireccional GitHub ↔ GitLab con GitHub Actions y GitLab CI. Los tokens guárden(se) como secretos (`GITLAB_TOKEN` en GitHub, `GH_TOKEN` en GitLab).
+
+- GitHub: `BENDER35/disp-ikea-scrip`
+- GitLab: `BENDER_5000/disp-ikea-scrip`
+
+Pa forzar una sincronización manual, executa `scripts/mirror-to-gitlab.sh` o `scripts/mirror-to-github.sh`.
+
+## Llicencia
+
+Mira el ficheru `LICENSE` del repositoriu.
