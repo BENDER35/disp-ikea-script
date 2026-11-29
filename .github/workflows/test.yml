@@ -1,0 +1,20 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar sintaxis y ejecutar pruebas
+        run: |
+          bash -n ikea_csv.sh scripts/*.sh
+          shellcheck ikea_csv.sh scripts/*.sh tests/fakebin/ikea-availability
+          chmod +x tests/test_ikea_csv.sh tests/fakebin/ikea-availability
+          tests/test_ikea_csv.sh

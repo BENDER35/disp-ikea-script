@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Doble de prueba: simula la salida JSON del comando real sin acceder a la red.
+set -euo pipefail
+
+if [[ "${1:-}" == "--help" ]]; then
+  printf 'fake ikea-availability help\n'
+  exit 0
+fi
+
+printf '%s\n' '[{"buCode":"394","productId":"00263850","stock":12,"inRange":true,"homeDeliveryInRange":true,"createdAt":"2026-11-29T10:00:00.000Z","probability":"HIGH_IN_STOCK","store":{"buCode":"394","name":"Berlin-Spandau","coordinates":[13.2,52.5],"countryCode":"de","country":"Germany"}}]'

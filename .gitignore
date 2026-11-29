@@ -1,0 +1,9 @@
+resultados/
+*.csv
+*.json
+!tests/fixtures/*.json
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+*.zip
