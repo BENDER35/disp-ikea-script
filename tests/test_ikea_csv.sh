@@ -12,7 +12,7 @@ fail() {
 }
 
 bash -n ikea_csv.sh
-shellcheck ikea_csv.sh scripts/mirror-to-github.sh scripts/mirror-to-gitlab.sh tests/fakebin/ikea-availability
+shellcheck ikea_csv.sh scripts/mirror-to-github.sh scripts/mirror-to-gitlab.sh tests/*.sh tests/fakebin/ikea-availability
 
 printf '%s\n' 'https://www.ikea.com/es/es/p/billy-estanteria-blanco-00263850/' '1' 'España' \
   | PATH="$(pwd)/tests/fakebin:${PATH}" IKEA_CSV_OUTPUT_DIR="${TMP_DIR}" ./ikea_csv.sh \

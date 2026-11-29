@@ -1,18 +1,31 @@
 #!/usr/bin/env bash
-# Uso local o desde GitHub Actions: empuja todos los refs a GitLab.
+# Uso local o desde GitHub Actions: empuja ramas y etiquetas a GitLab.
 set -euo pipefail
 
 : "${GITLAB_TOKEN:?Define GITLAB_TOKEN con un token de proyecto de GitLab con permiso write_repository}"
 
 GITLAB_REPO="${GITLAB_REPO:-BENDER_5000/disp-ikea-script.git}"
-REMOTE_URL="https://oauth2:${GITLAB_TOKEN}@gitlab.com/${GITLAB_REPO}"
+REMOTE_URL="${MIRROR_URL:-https://oauth2:${GITLAB_TOKEN}@gitlab.com/${GITLAB_REPO}}"
+REMOTE_NAME="gitlab-mirror"
 
-git remote remove gitlab-mirror 2>/dev/null || true
-git remote add gitlab-mirror "${REMOTE_URL}"
-git fetch --all --tags --prune >/dev/null 2>&1 || true
-# Solo ramas y etiquetas: --mirror también empujaría refs/remotes/*, que GitLab rechaza.
-git push --force --prune gitlab-mirror \
-  'refs/heads/*:refs/heads/*' \
+git remote remove "${REMOTE_NAME}" 2>/dev/null || true
+git remote add "${REMOTE_NAME}" "${REMOTE_URL}"
+
+# Funciona también con detached HEAD: se usan las refs remote-tracking de origin.
+git fetch --force --prune --tags origin >/dev/null
+
+declare -a refspecs=()
+while IFS= read -r ref; do
+  branch="${ref#refs/remotes/origin/}"
+  [[ "${branch}" == "HEAD" ]] && continue
+  refspecs+=("${ref}:refs/heads/${branch}")
+done < <(git for-each-ref --format='%(refname)' refs/remotes/origin/)
+
+(( ${#refspecs[@]} > 0 )) || { printf '[error] no se encontraron ramas en origin\n' >&2; exit 1; }
+
+# --mirror también empujaría refs/remotes/*, que GitLab rechaza.
+git push --force --prune "${REMOTE_NAME}" \
+  "${refspecs[@]}" \
   'refs/tags/*:refs/tags/*'
 
 printf '[ok] espejo GitHub -> GitLab actualizado\n'

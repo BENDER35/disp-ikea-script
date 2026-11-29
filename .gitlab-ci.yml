@@ -16,9 +16,10 @@ pruebas:
   stage: test
   script:
     - bash -n ikea_csv.sh scripts/*.sh
-    - shellcheck ikea_csv.sh scripts/*.sh tests/fakebin/ikea-availability
-    - chmod +x tests/test_ikea_csv.sh tests/fakebin/ikea-availability
+    - shellcheck ikea_csv.sh scripts/*.sh tests/*.sh tests/fakebin/ikea-availability
+    - chmod +x tests/test_ikea_csv.sh tests/test_mirror.sh tests/fakebin/ikea-availability
     - tests/test_ikea_csv.sh
+    - tests/test_mirror.sh
 
 espejo_a_github:
   extends: .test-base
