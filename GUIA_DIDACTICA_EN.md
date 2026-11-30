@@ -64,3 +64,9 @@ Al terminar se crean dos ficheros en `resultados/`:
 - **dry-run**: simulation that changes nothing.
 
 For more context: Consultor interactivo de disponibilidad de productos IKEA que guarda los resultados en CSV. Utiliza el comando oficial de la comunidad ikea-availability, lo instala automáticamente si falta y permite buscar por país o por provincia/ciudad/tienda..
+
+## Appendix: Windows
+
+1. Install WSL2 with `wsl --install` and work from the Ubuntu distribution.
+2. To sync mirrors from PowerShell, set `GITLAB_TOKEN` or `GH_TOKEN` and run the corresponding `.ps1` in `scripts/`.
+3. Verify with `git status` and `git ls-remote` on both platforms.
