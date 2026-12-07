@@ -1,4 +1,9 @@
-# disp-ikea-script
+# Mirror Status
+- GitHub: https://github.com/BENDER35/disp_ikea_script
+- GitLab: https://gitlab.com/BENDER_5000/disp_ikea_script
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 Consultor interactivo de disponibilidad de productos IKEA que guarda los resultados en **CSV**. Utiliza el comando oficial de la comunidad [`ikea-availability`](https://www.npmjs.com/package/ikea-availability-checker), lo instala automáticamente si falta y permite buscar por **país** o por **provincia/ciudad/tienda**.
 
