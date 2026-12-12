@@ -172,3 +172,20 @@ $env:GH_TOKEN = "tu-token-de-github"
 ```
 
 Los repositorios de destino ya vienen configurados en `mirror.json`; también puedes indicarlos con `--repo=owner/name.git`.
+
+<!-- PLATAFORMAS:INICIO -->
+## Plataformas: Windows · Android (APK) · Termux y espejo GitHub <-> GitLab
+
+| Plataforma | Versión en este repo | Uso |
+|---|---|---|
+| Linux | Programa principal del repo (`ikea_csv.sh`) | Ejecuta el programa como indica el README principal |
+| Windows | `windows/disp-ikea-script.cmd` / `windows/disp-ikea-script.ps1` | `powershell -ExecutionPolicy Bypass -File windows\disp-ikea-script.ps1 --list` · `windows\disp-ikea-script.cmd` |
+| Android (APK) | `android/disp-ikea-script.apk` (WebView + puente a Termux) | Instala el APK y pulsa «Ejecutar en Termux» (requiere Termux de F-Droid) |
+| Termux | `termux/disp-ikea-script.sh` | `bash termux/disp-ikea-script.sh --install` · `bash termux/disp-ikea-script.sh --list` · `bash termux/disp-ikea-script.sh --run 1` |
+
+- **Espejo bidireccional automático:** GitHub: https://github.com/BENDER35/disp-ikea-script · GitLab: https://gitlab.com/BENDER_5000/disp-ikea-script
+- GitLab → GitHub: *push mirror* nativo de GitLab (Settings → Repository → Mirroring) + respaldo `mirror-pull-gitlab.yml`.
+- GitHub → GitLab: workflow `mirror-to-gitlab.yml` + `scripts/mirror.sh --to gitlab` (sin `--force`; si diverge, avisa).
+- Verificar sin escribir: `bash scripts/mirror.sh --to gitlab --verify` y `bash scripts/mirror.sh --to github --verify`.
+- Detalle completo y comandos de compilación: [`PLATAFORMAS.md`](PLATAFORMAS.md).
+<!-- PLATAFORMAS:FIN -->
